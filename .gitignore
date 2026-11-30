@@ -1,0 +1,53 @@
+# --- Build directories ---
+build/
+build-*/
+cmake-build-*/
+out/
+
+# --- CMake ---
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+CMakeUserPresets.json
+
+# --- Qt / Qt Creator ---
+CMakeLists.txt.user*
+*.pro.user*
+*.qbs.user*
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+*_autogen/
+.qtc_clangd/
+.qmake.stash
+
+# --- Compiled objects and binaries ---
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# --- Tools ---
+.cache/
