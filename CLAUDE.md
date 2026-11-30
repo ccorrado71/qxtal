@@ -1,10 +1,15 @@
-# MoleculeWidget — Qt6/OpenGL 3D Molecule Viewer
+# qxtal — Qt6/OpenGL 3D Molecule & Crystal Structure Viewer
 
 ## Obiettivo
 Widget Qt6 riutilizzabile per la visualizzazione 3D di molecole e strutture
 inorganiche. Inseribile senza modifiche in QMainWindow, QDialog, QDockWidget.
 Il widget è formato-agnostico: riceve strutture dati già popolate, non gestisce
 file o parser.
+
+- Nome progetto / repository: `qxtal` (github.com/ccorrado71/qxtal)
+- Classe principale del widget: `QXtalWidget` (sottoclasse di QOpenGLWidget)
+- Destinazione: sostituire `crystalviewwidget` nei progetti EXPO2 (GPL-3) e SIR
+- Licenza: BSD-3-Clause
 
 ---
 
@@ -25,12 +30,12 @@ Qt6 fornisce tutte le classi necessarie — NON usare GLM:
 
 ## Struttura cartelle
 ```
-molecule-widget/
+qxtal/
 ├── CMakeLists.txt
 ├── CLAUDE.md
 ├── src/
 │   ├── core/                      # widget puro, zero dipendenze esterne
-│   │   ├── MoleculeWidget.h/.cpp  # QOpenGLWidget principale
+│   │   ├── QXtalWidget.h/.cpp     # QOpenGLWidget principale
 │   │   ├── MoleculeData.h         # strutture dati condivise (Atom, Bond, ...)
 │   │   ├── Renderer.h/.cpp        # logica rendering (stili intercambiabili)
 │   │   ├── ShaderProgram.h/.cpp   # wrapper shader (stile learnopengl)
@@ -342,7 +347,7 @@ private:
 
 ### Fase 1 — Fondamenta
 - [ ] Step 1  — Scaffolding: CMake, struttura cartelle, app Qt minimale compilabile
-- [ ] Step 2  — MoleculeWidget: QOpenGLWidget standalone, inseribile in qualsiasi layout
+- [ ] Step 2  — QXtalWidget: QOpenGLWidget standalone, inseribile in qualsiasi layout
 - [ ] Step 3  — Shader pipeline base + triangolo di test
 
 ### Fase 2 — Rendering molecola
