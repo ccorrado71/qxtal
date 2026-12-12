@@ -3,8 +3,14 @@
 #include "MoleculeData.h"
 
 #include <QColor>
+#include <QOpenGLBuffer>
 #include <QOpenGLFunctions_3_3_Core>
+#include <QOpenGLVertexArrayObject>
 #include <QOpenGLWidget>
+
+#include <memory>
+
+class ShaderProgram;
 
 class QXtalWidget : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
 {
@@ -22,6 +28,10 @@ public:
     // Rendering
     void         setBackgroundColor(const QColor& color);
 
+    // Layout
+    QSize        sizeHint() const override;
+    QSize        minimumSizeHint() const override;
+
 signals:
     void moleculeChanged();
 
@@ -31,6 +41,16 @@ protected:
     void paintGL() override;
 
 private:
+    void initTestTriangle();
+    void drawTestTriangle();
+    void releaseGLResources();
+
     MoleculeData m_molecule;
     QColor       m_backgroundColor;
+    bool         m_glReady = false;   // false if OpenGL 3.3 Core is unavailable
+
+    // Step 3 test triangle (to be replaced by the molecule renderer, Step 5)
+    std::unique_ptr<ShaderProgram> m_triangleShader;
+    QOpenGLVertexArrayObject       m_triangleVAO;
+    QOpenGLBuffer                  m_triangleVBO{QOpenGLBuffer::VertexBuffer};
 };

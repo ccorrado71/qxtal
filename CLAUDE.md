@@ -44,6 +44,7 @@ qxtal/
 │   └── io/                        # parser, dipende da OpenBabel
 │       └── MoleculeLoader.h/.cpp
 ├── shaders/
+│   ├── triangle.vert / .frag      # test Step 3 (da rimuovere a Step 5)
 │   ├── sphere.vert / .frag
 │   ├── cylinder.vert / .frag
 │   ├── wireframe.vert / .frag
@@ -346,9 +347,9 @@ private:
 ## Stato progetto
 
 ### Fase 1 — Fondamenta
-- [ ] Step 1  — Scaffolding: CMake, struttura cartelle, app Qt minimale compilabile
-- [ ] Step 2  — QXtalWidget: QOpenGLWidget standalone, inseribile in qualsiasi layout
-- [ ] Step 3  — Shader pipeline base + triangolo di test
+- [x] Step 1  — Scaffolding: CMake, struttura cartelle, app Qt minimale compilabile
+- [x] Step 2  — QXtalWidget: QOpenGLWidget standalone, inseribile in qualsiasi layout
+- [x] Step 3  — Shader pipeline base + triangolo di test
 
 ### Fase 2 — Rendering molecola
 - [ ] Step 4a — Strutture dati pure (MoleculeData.h): Atom, Bond, tabella CPK

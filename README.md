@@ -28,7 +28,7 @@ cmake --build build/debug -j
 - `CMAKE_PREFIX_PATH`: the Qt installation to use (omit it to use the system Qt).
 - `WITH_OPENBABEL=ON`: builds `src/io` (OpenBabel file loader) and the
   `qxtal_viewer` test application. With `OFF` (default) only the widget
-  library `qxtal_core` is built.
+  library `qxtal_core` and the `qxtal_standalone` example are built.
 
 After changing sources, only the build step needs to be repeated:
 
@@ -43,6 +43,14 @@ If a local `CMakeUserPresets.json` defines the presets `qt683-debug` and
 ```bash
 cmake --preset qt683-release
 cmake --build --preset qt683-release -j
+```
+
+## Running the standalone example
+Needs only Qt (no OpenBabel): shows `QXtalWidget` as a top-level window with
+a water molecule built in code.
+
+```bash
+./build/release/examples/standalone/qxtal_standalone
 ```
 
 ## Running the test viewer

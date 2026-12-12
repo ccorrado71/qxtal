@@ -17,9 +17,21 @@ add_library(qxtal_core
     src/core/MoleculeData.h
     src/core/QXtalWidget.h
     src/core/QXtalWidget.cpp
+    src/core/ShaderProgram.h
+    src/core/ShaderProgram.cpp
+)
+# GLSL sources embedded in the library, served at :/qxtal/shaders/...
+qt_add_resources(qxtal_core "qxtal_shaders"
+    PREFIX "/qxtal"
+    FILES
+        shaders/triangle.vert
+        shaders/triangle.frag
 )
 target_include_directories(qxtal_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
 target_link_libraries(qxtal_core PUBLIC Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets)
+
+# Minimal example, depends on qxtal_core only
+add_subdirectory(examples/standalone)
 
 # ---------------------------------------------------------------------------
 # qxtal_io — file loading through OpenBabel (optional)
